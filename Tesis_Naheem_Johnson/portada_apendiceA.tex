@@ -1,0 +1,109 @@
+% !TEX root = portada_apendiceA.tex
+%% ---------------------------------------------------------------------------
+%% portada_apendiceA.tex
+%%
+%% Documento aparte con la portada del TFG y el Apéndice 1 (implicaciones
+%% ambientales y de desarrollo sostenible). Ambos se leen de los mismos archivos
+%% que el informe (titlepage.tex y apendice.tex), sin copiar su texto, de modo
+%% que cualquier cambio en el informe aparece aquí al volver a compilar.
+%%
+%% Cómo compilar: primero main.tex y después este archivo (en VS Code, abrirlo y
+%% compilarlo; la primera línea lo marca como raíz). Las dos referencias del
+%% apéndice al informe (el Capítulo 4 y la Tabla 13) se toman de main.aux con el
+%% paquete xr, con la numeración del informe y sin enlace. Las citas usan una
+%% bibliografía propia, con solo las obras citadas en el apéndice.
+%% ---------------------------------------------------------------------------
+
+% Mismo preámbulo que main.tex.
+\documentclass[12pt,twoside,letterpaper,openany]{book}
+\usepackage{soul}
+\newcommand{\TODOJ}[1]{\hl{(TODO: #1)}}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}                % acentos como un solo carácter en la capa de texto del PDF
+\usepackage{lmodern}
+\usepackage{ifthen}
+
+\newboolean{bookmode}
+\setboolean{bookmode}{true}
+\newboolean{draftmode}
+\setboolean{draftmode}{false}
+
+\newcommand{\scriptAuthor}{NAHEEM JOHNSON SOLÍS}
+\newcommand{\scriptTitle}{Implicaciones ambientales y de desarrollo sostenible}
+\newcommand{\scriptKeywords}{visión por computadora, fusión de sensores, aprendizaje por refuerzo, SLAM visual monocular, GPS, tiempo real}
+\newcommand{\boxeditorial}{%
+}
+\newcommand{\pdfAuthor}{\scriptAuthor}
+\newcommand{\pdfTitle}{\scriptTitle}
+\newcommand{\pdfKeywords}{\scriptKeywords}
+
+\input{macros}
+
+\allowdisplaybreaks[3]
+\raggedbottom
+
+% Etiquetas del informe (main.aux), con el prefijo "informe-" para que no choquen
+% con las de este documento.
+\usepackage{xr}
+\externaldocument[informe-]{main}
+\usepackage{letltxmacro}
+
+% --------------------------------------------------------------------------
+\begin{document}
+
+  % Las referencias que no existen en este documento se buscan en el informe y se
+  % escriben sin enlace, porque su destino no está en este PDF.
+  \makeatletter
+  \LetLtxMacro\refconenlace\ref
+  \renewcommand{\ref}[1]{\@ifundefined{r@#1}{\refconenlace*{informe-#1}}{\refconenlace*{#1}}}
+  \makeatother
+
+  \graphicspath{{./}{./fig/}}
+
+  \pagenumbering{alph}
+  \renewcommand{\tablename}{Tabla}
+  \renewcommand{\listtablename}{\'Indice de tablas}
+  \renewcommand{\examplesolution}{Solución}
+  \pagestyle{empty}
+
+  % Portada: la página 1 del informe.
+  \input{titlepage}
+
+  %----------------------------------------------------------------------------
+  % Equivalente a \mainmatter, que en esta plantilla agrega una página en blanco
+  % después de la portada (\cleardoublepage).
+  \clearpage
+  \makeatletter\@mainmattertrue\makeatother
+  \pagenumbering{arabic}
+  %----------------------------------------------------------------------------
+  \pagestyle{fancy}
+  \parskip1.3ex
+  \graphicspath{{./fig/}}
+  \renewcommand{\figurename}{Fig.}
+
+  %----------------------------------------------------------------------------
+  \appendix
+  %----------------------------------------------------------------------------
+
+  % Apéndice 1: se lee apendice.tex y se deja de leer al llegar al segundo
+  % \chapter (el Apéndice 2), de modo que solo entra el Apéndice 1, tal cual.
+  \newcount\capitulosapendice
+  \LetLtxMacro\chapteroriginal\chapter
+  \newcommand{\terminarapendice}[1]{\endinput}
+  \renewcommand{\chapter}{%
+    \global\advance\capitulosapendice by 1
+    \ifnum\capitulosapendice>1
+      \expandafter\terminarapendice
+    \else
+      \expandafter\chapteroriginal
+    \fi}
+  \input{apendice}
+  \LetLtxMacro\chapter\chapteroriginal
+
+  %----------------------------------------------------------------------------
+  % Bibliografía propia: solo las obras citadas en el Apéndice 1.
+  \bibliographystyle{sty/plainurl}
+  \bibliography{literatura}
+  %----------------------------------------------------------------------------
+
+\end{document}

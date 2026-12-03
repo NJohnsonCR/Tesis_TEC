@@ -1,29 +1,51 @@
 %% ---------------------------------------------------------------------------
-%% paNotation.tex
+%% glosario.tex
 %%
-%% Notation
-%%
-%% $Id: paNotation.tex,v 1.15 2004/03/30 05:55:59 alvarado Exp $
+%% Siglas y acrónimos (Lineamientos V4.1, sección x). Lista escrita a mano, en
+%% orden alfabético, con las siglas que aparecen en el cuerpo del informe y en los
+%% apéndices. No depende de makeindex.
 %% ---------------------------------------------------------------------------
 
-%\cleardoublepage
-\renewcommand{\nomname}{Lista de símbolos y abreviaciones}
-\markboth{\nomname}{\nomname}
-\renewcommand{\nompreamble}{\addcontentsline{toc}{chapter}{\nomname}%
-\setlength{\nomitemsep}{-\parsep}
-\setlength{\itemsep}{10ex}
-}
+\chapter*{Siglas y acrónimos}
+\addcontentsline{toc}{chapter}{Siglas y acrónimos}
+\markboth{Siglas y acrónimos}{Siglas y acrónimos}
 
-%%
-% Algunas abreviaciones
-%%
-
-\syma{SIGLAS}{SIGNIFICADO}
-
-
-\printnomenclature[20mm]
+{\small\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{12.0cm}@{}}
+ATE & Error absoluto de trayectoria (\textit{Absolute Trajectory Error}) \\
+FAST & \textit{Features from Accelerated Segment Test} \\
+GNSS & Sistema global de navegación por satélite (\textit{Global Navigation Satellite System}) \\
+GPL & Licencia Pública General de GNU (\textit{GNU General Public License}) \\
+GPS & Sistema de posicionamiento global (\textit{Global Positioning System}) \\
+GPU & Unidad de procesamiento gráfico (\textit{Graphics Processing Unit}) \\
+IMU & Unidad de medición inercial (\textit{Inertial Measurement Unit}) \\
+IP & Protocolo de internet (\textit{Internet Protocol}) \\
+JDK & Kit de desarrollo de Java (\textit{Java Development Kit}) \\
+JPEG & Formato de compresión de imágenes del \textit{Joint Photographic Experts Group} \\
+KITTI & Conjunto de datos del \textit{Karlsruhe Institute of Technology} y el \textit{Toyota Technological Institute} \\
+LiDAR & Detección y medición de distancias por luz (\textit{Light Detection and Ranging}) \\
+ODS & Objetivos de Desarrollo Sostenible \\
+OE1--OE4 & Objetivos específicos 1 a 4 del proyecto \\
+ORB & \textit{Oriented FAST and Rotated BRIEF} \\
+RAM & Memoria de acceso aleatorio (\textit{Random Access Memory}) \\
+RANSAC & Consenso de muestras aleatorias (\textit{Random Sample Consensus}) \\
+RC, RF, RP, RT & Requerimientos computacionales, funcionales, metas de precisión y requerimientos temporales de la plataforma (Tabla~\ref{tab:res-requerimientos}) \\
+RGB-D & Imagen de color con profundidad (\textit{Red, Green, Blue -- Depth}) \\
+ROS & \textit{Robot Operating System} \\
+RPE & Error relativo de pose (\textit{Relative Pose Error}) \\
+SDK & Kit de desarrollo de software (\textit{Software Development Kit}) \\
+SLAM & Localización y mapeo simultáneo (\textit{Simultaneous Localization and Mapping}) \\
+TCP & Protocolo de control de transmisión (\textit{Transmission Control Protocol}) \\
+TEC & Instituto Tecnológico de Costa Rica \\
+UDP & Protocolo de datagramas de usuario (\textit{User Datagram Protocol}) \\
+USB & Bus serie universal (\textit{Universal Serial Bus}) \\
+UTM & Proyección universal transversa de Mercator \\
+WGS~84 & Sistema geodésico mundial de 1984 (\textit{World Geodetic System 1984}) \\
+\end{longtable}}
+% longtable avanza el contador de tablas aunque no tenga título.
+\addtocounter{table}{-1}
 
 %%% Local Variables:
 %%% mode: latex
-%%% TeX-master: "paMain"
+%%% TeX-master: "main"
 %%% End:

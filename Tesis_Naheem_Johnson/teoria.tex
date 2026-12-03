@@ -27,7 +27,7 @@ Cada noción se expone mediante su respectivo planteamiento matemático, los alg
 El principio de selección se basó en la utilidad: se incorpora exclusivamente aquello que posteriormente se utiliza para respaldar una opción de diseño, examinar un resultado empírico o entender una restricción del sistema.
 
 En la Sección~\ref{sec:mapa} se expone el mapa conceptual del capítulo, cuyos nodos se corresponden directamente con las secciones que lo conforman.
-Las Secciones~\ref{sec:slam} y~\ref{sec:slam-monocular} explican los fundamentos de la localización y el mapeo simultáneos, así como su aplicación mediante visión monocular.
+Las Secciones~\ref{sec:slam} y~\ref{sec:slam-monocular} explican los fundamentos de la localización y el mapeo simultáneo, así como su aplicación mediante visión monocular.
 Por su parte, las Secciones~\ref{sec:gnss} y~\ref{sec:inerciales} describen los sistemas de posicionamiento satelital y los sensores inerciales, mientras que la Sección~\ref{sec:fusion} aborda la integración de estas fuentes de información mediante el filtro de Kalman.
 A su vez, la Sección~\ref{sec:rl} examina el aprendizaje por refuerzo como una herramienta para adaptar el proceso de fusión.
 Finalmente, las Secciones~\ref{sec:tiempo-real} y~\ref{sec:metricas} presentan los aspectos relacionados con la ejecución en tiempo real y las métricas empleadas para evaluar las trayectorias estimadas.
@@ -53,7 +53,7 @@ clave/.style={concepto, line width=1.4pt, fill=black!6},
 rel/.style={-{Stealth[length=2.2mm]}, thick},
 rotulo/.style={font=\scriptsize\itshape, fill=white, inner sep=1.5pt, align=center}
 ]
-\node[concepto] (lms) at (5.5, 1.0) {Localización y mapeo\\simultáneos};
+\node[concepto] (lms) at (5.5, 1.0) {Localización y mapeo\\simultáneo};
 \node[concepto] (svm) at (0.0, -2.6) {SLAM visual\\monocular};
 \node[concepto] (si) at (5.5, -2.6) {Sensores\\inerciales};
 \node[concepto] (gps) at (11.0,-2.6) {Posicionamiento\\satelital};
@@ -79,7 +79,7 @@ fit=(svm)(si)(gps)(fus)(rl)] (marco) {};
 \label{fig:mapa-conceptual}
 \end{figure}
 
-El mapa se estructura en torno a la noción de localización y mapeo simultáneos, la cual ocupa la sección superior.
+El mapa se estructura en torno a la noción de localización y mapeo simultáneo, la cual ocupa la sección superior.
 El presente trabajo la aborda a través de su modalidad visual monocular y la complementa con los sensores inerciales del teléfono y con el posicionamiento satelital.
 La fuente visual y la satelital poseen una naturaleza contrapuesta: la primera genera una estimación relativa, precisa a corto plazo pero propensa a la deriva, y la segunda una referencia absoluta, exenta de deriva pero ruidosa.
 Los sensores inerciales suministran el giro del vehículo, el cual miden sin depender de la escena ni de la señal satelital.
@@ -88,11 +88,11 @@ El aprendizaje por refuerzo se vincula con la fusión mediante las covarianzas d
 La trayectoria obtenida se evalúa con las métricas de la sección inferior.
 Por último, la operación en tiempo real no se representa como una etapa adicional, sino como una condición que incide sobre todo el procesamiento delimitado por la línea discontinua.
 
-\section{Localización y mapeo simultáneos}
+\section{Localización y mapeo simultáneo}
 \label{sec:slam}
 
-La localización y el mapeo simultáneos, abreviados como SLAM, consisten en calcular de manera conjunta la ruta de un agente móvil y un plano del escenario recorrido, basándose exclusivamente en las lecturas de los dispositivos que transporta \cite{cadena2016slam}.
-El término \textit{simultáneos} denota la dependencia mutua entre ambos cálculos: situar un objeto del entorno requiere conocer el punto de observación, al tiempo que determinar la posición del vehículo demanda un mapa de referencia.
+La localización y el mapeo simultáneo, abreviados como SLAM, consisten en calcular de manera conjunta la ruta de un agente móvil y un plano del escenario recorrido, basándose exclusivamente en las lecturas de los dispositivos que transporta \cite{cadena2016slam}.
+El término \textit{simultáneo} denota la dependencia mutua entre ambos cálculos: situar un objeto del entorno requiere conocer el punto de observación, al tiempo que determinar la posición del vehículo demanda un mapa de referencia.
 Por este motivo, ninguno de los dos parámetros puede resolverse de forma anticipada, sino que ambos se abordan como variables conjuntas de un mismo problema de estimación.
 
 \subsection{Representación probabilística}
@@ -167,6 +167,10 @@ La primera aborda la expresión completa de la Ecuación~\eqref{eq:slam-completo
 Esta alternativa posibilita la corrección de poses anteriores al recibir datos novedosos, como ocurre al identificar un sitio previamente recorrido, aunque su carga computacional se incrementa conforme se acumulan más poses.
 La segunda resuelve la modalidad secuencial de la Ecuación~\eqref{eq:slam-linea} mediante filtrado: en cada paso temporal actualiza exclusivamente la estimación actual junto con su respectiva incertidumbre, manteniendo un costo computacional acotado por cuadro.
 La iteración anterior del sistema estructuraba las poses en un grafo de cuadros clave provisto de una fase opcional de optimización; por su parte, la plataforma en tiempo real propuesta en este estudio adopta el método de filtrado a través del mecanismo descrito en la Sección~\ref{sec:fusion}.
+
+En este trabajo, SLAM se usa en el sentido de la formulación en línea de la Ecuación~\eqref{eq:slam-linea}, pero sin estimar el mapa del entorno $\mathbf{m}$.
+La plataforma no guarda puntos de referencia ni cuadros clave, por lo que no reconoce un lugar ya visitado ni se relocaliza en él; la referencia global que en un sistema SLAM completo aportan el mapa y el cierre de lazo la aporta aquí el GPS.
+Lo que la plataforma construye y muestra como mapa es el \textit{mapa de la trayectoria}: la secuencia de estados estimados en cada cuadro, con su incertidumbre, en un plano métrico local referido a coordenadas UTM (Sección~\ref{sec:utm}); su estructura se describe en la Sección~\ref{sec:res-arquitectura}.
 
 % ---------------------------------------------------------------------------
 \section{SLAM visual monocular}
@@ -430,7 +434,8 @@ No obstante, su margen de error fluctúa según las características del entorno
 
 \subsection{Principio de operación}
 
-Un sistema global de navegación por satélite está formado por una constelación de satélites que emiten señales con información sobre el instante de transmisión y los datos necesarios para determinar su posición.
+Un sistema global de navegación por satélite (GNSS) está formado por una constelación de satélites que emiten señales con información sobre el instante de transmisión y los datos necesarios para determinar su posición.
+El GPS es uno de estos sistemas; en este trabajo, como es habitual, se llama GPS a la posición que entrega el receptor del teléfono, y GNSS se reserva para los sistemas en general.
 El receptor calcula el tiempo que tarda cada señal en llegar y lo transforma en una distancia aparente conocida como pseudodistancia.
 Para un satélite $i$, cuya posición $\mathbf{r}^{(i)}$ es conocida, la pseudodistancia observada se expresa mediante el siguiente modelo \cite{groves2013gnss}
 \begin{equation}
@@ -462,6 +467,7 @@ A esto se añade una asimetría temporal: el receptor proporciona una o pocas so
 En tal contexto el GPS no puede considerarse como una referencia verdadera, sino como una segunda estimación con su propio error, cuya confiabilidad fluctúa a lo largo del recorrido.
 
 \subsection{Conversión a coordenadas métricas}
+\label{sec:utm}
 
 El receptor proporciona coordenadas geodésicas (latitud, longitud y altitud) referidas al elipsoide del marco de referencia WGS~84, en tanto que la estimación visual se formula en un sistema cartesiano local con unidades métricas.
 Su integración requiere transformar ambas fuentes a un marco de referencia común.
@@ -681,6 +687,7 @@ Sin embargo, esta suposición no se ajusta a las condiciones de un entorno vial,
 Por ello, un valor fijo tiende a ser demasiado conservador cuando las condiciones son favorables y poco adecuado cuando las condiciones se vuelven desfavorables.
 
 \subsection{Filtrado adaptativo}
+\label{sec:filtrado-adaptativo}
 
 La alternativa clásica a los valores fijos es el filtrado adaptativo, que ajusta las covarianzas durante la operación a partir de la propia innovación.
 En la estimación adaptativa basada en la innovación, la covarianza empírica de la innovación se calcula sobre una ventana de las $M$ correcciones más recientes y se compara con la teórica \cite{mohamed1999adaptive}:

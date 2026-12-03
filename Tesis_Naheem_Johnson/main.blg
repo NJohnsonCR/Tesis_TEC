@@ -18,44 +18,44 @@ A level-1 auxiliary file: conclusiones.aux
 The style file: sty/plainurl.bst
 A level-1 auxiliary file: apendice.aux
 Database file #1: literatura.bib
-You've used 37 entries,
+You've used 40 entries,
             2363 wiz_defined-function locations,
-            788 strings with 12726 characters,
-and the built_in function-call counts, 14014 in all, are:
-= -- 1691
-> -- 612
+            803 strings with 13565 characters,
+and the built_in function-call counts, 14971 in all, are:
+= -- 1806
+> -- 665
 < -- 6
-+ -- 249
-- -- 206
-* -- 813
-:= -- 2349
-add.period$ -- 138
-call.type$ -- 37
-change.case$ -- 213
++ -- 270
+- -- 224
+* -- 861
+:= -- 2524
+add.period$ -- 150
+call.type$ -- 40
+change.case$ -- 231
 chr.to.int$ -- 0
-cite$ -- 37
-duplicate$ -- 453
-empty$ -- 1014
-format.name$ -- 206
-if$ -- 3116
+cite$ -- 40
+duplicate$ -- 480
+empty$ -- 1073
+format.name$ -- 224
+if$ -- 3322
 int.to.chr$ -- 0
-int.to.str$ -- 37
-missing$ -- 34
-newline$ -- 215
-num.names$ -- 74
-pop$ -- 241
+int.to.str$ -- 40
+missing$ -- 36
+newline$ -- 233
+num.names$ -- 80
+pop$ -- 261
 preamble$ -- 1
-purify$ -- 177
+purify$ -- 192
 quote$ -- 0
-skip$ -- 608
+skip$ -- 650
 stack$ -- 0
-substring$ -- 646
-swap$ -- 96
+substring$ -- 661
+swap$ -- 99
 text.length$ -- 6
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 136
+type$ -- 148
 warning$ -- 0
-while$ -- 112
-width$ -- 39
-write$ -- 452
+while$ -- 118
+width$ -- 42
+write$ -- 488

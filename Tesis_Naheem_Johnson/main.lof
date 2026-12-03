@@ -1,30 +1,30 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1}{\ignorespaces Mapa conceptual del marco teórico}}{14}{figure.caption.8}%
-\contentsline {figure}{\numberline {2}{\ignorespaces Arquitectura de un sistema SLAM}}{16}{figure.caption.9}%
-\contentsline {figure}{\numberline {3}{\ignorespaces Modelo de cámara estenopeica}}{18}{figure.caption.10}%
-\contentsline {figure}{\numberline {4}{\ignorespaces Geometría epipolar entre dos vistas}}{20}{figure.caption.11}%
-\contentsline {figure}{\numberline {5}{\ignorespaces Operación del filtro con frecuencias distintas}}{29}{figure.caption.12}%
-\contentsline {figure}{\numberline {6}{\ignorespaces Ciclo de interacción entre el agente y el entorno}}{31}{figure.caption.13}%
-\contentsline {figure}{\numberline {7}{\ignorespaces Descarte de cuadros y procesamiento asíncrono}}{36}{figure.caption.14}%
-\contentsline {figure}{\numberline {8}{\ignorespaces Diferencia entre ATE y RPE}}{38}{figure.caption.15}%
+\contentsline {figure}{\numberline {1}{\ignorespaces Mapa conceptual del marco teórico}}{14}{figure.caption.9}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Arquitectura de un sistema SLAM}}{16}{figure.caption.10}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Modelo de cámara estenopeica}}{18}{figure.caption.11}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Geometría epipolar entre dos vistas}}{20}{figure.caption.12}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Operación del filtro con frecuencias distintas}}{29}{figure.caption.13}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Ciclo de interacción entre el agente y el entorno}}{31}{figure.caption.14}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Descarte de cuadros y procesamiento asíncrono}}{36}{figure.caption.15}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Diferencia entre ATE y RPE}}{38}{figure.caption.16}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {9}{\ignorespaces Secuencia del proceso seguido}}{42}{figure.caption.16}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Secuencia del proceso seguido}}{42}{figure.caption.17}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {10}{\ignorespaces Arquitectura de la plataforma}}{53}{figure.caption.17}%
-\contentsline {figure}{\numberline {11}{\ignorespaces Pantallas de la aplicación móvil}}{55}{figure.caption.18}%
-\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {Pantalla de video}}}{55}{subfigure.11.1}%
-\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {Lecturas de la IMU}}}{55}{subfigure.11.2}%
-\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {Ajustes}}}{55}{subfigure.11.3}%
-\contentsline {figure}{\numberline {12}{\ignorespaces Ventana de la plataforma}}{56}{figure.caption.19}%
-\contentsline {figure}{\numberline {13}{\ignorespaces Lanzador de la plataforma}}{56}{figure.caption.20}%
-\contentsline {figure}{\numberline {14}{\ignorespaces Trayectorias completas de dos sesiones de la prueba de campo}}{68}{figure.caption.21}%
-\contentsline {figure}{\numberline {15}{\ignorespaces Los cuatro modos en la grabación de las 14:05}}{70}{figure.caption.22}%
-\contentsline {figure}{\numberline {16}{\ignorespaces Percentil 90 del error a 30~s por sesión de prueba}}{73}{figure.caption.23}%
-\contentsline {figure}{\numberline {17}{\ignorespaces Corte del GPS en que la política reduce el error}}{74}{figure.caption.24}%
-\contentsline {figure}{\numberline {18}{\ignorespaces Corte del GPS en que la política aumenta el error}}{75}{figure.caption.25}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Arquitectura de la plataforma}}{53}{figure.caption.18}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Ventana de la plataforma}}{56}{figure.caption.19}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Trayectorias completas de dos sesiones de la prueba de campo}}{68}{figure.caption.20}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Los cuatro modos en la grabación de las 14:05}}{70}{figure.caption.21}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Percentil 90 del error a 30~s por sesión de prueba}}{73}{figure.caption.22}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Corte del GPS en que la política reduce el error}}{74}{figure.caption.23}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Corte del GPS en que la política aumenta el error}}{75}{figure.caption.24}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {figure}{\numberline {17}{\ignorespaces Pantallas de la aplicación móvil}}{91}{figure.caption.26}%
+\contentsline {subfigure}{\numberline {(a)}{\ignorespaces {Pantalla de video}}}{91}{subfigure.17.1}%
+\contentsline {subfigure}{\numberline {(b)}{\ignorespaces {Lecturas de la IMU}}}{91}{subfigure.17.2}%
+\contentsline {subfigure}{\numberline {(c)}{\ignorespaces {Ajustes}}}{91}{subfigure.17.3}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Lanzador de la plataforma}}{92}{figure.caption.27}%
 \addvspace {10\p@ }

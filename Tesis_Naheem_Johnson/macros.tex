@@ -424,3 +424,13 @@
 \renewcommand{\algorithmicendwhile}{\textbf{fin mientras}}
 \renewcommand{\algorithmicloop}{\textbf{repetir}}
 \renewcommand{\algorithmicendloop}{\textbf{fin repetir}}
+
+% En el índice general, los capítulos de los apéndices se escriben como
+% "Apéndice n: título" (se activa con \addtocontents después de \appendix).
+\makeatletter
+\newcommand{\apendicesentoc}{%
+  \let\apendice@lchapter\l@chapter
+  \def\l@chapter##1##2{\begingroup
+    \def\numberline####1{Apéndice~####1:\space}%
+    \apendice@lchapter{##1}{##2}\endgroup}}
+\makeatother

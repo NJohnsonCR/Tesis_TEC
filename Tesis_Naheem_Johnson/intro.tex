@@ -35,7 +35,7 @@ En primer lugar, se presenta la entidad donde este se lleva a cabo; seguidamente
 Esta sección tiene como fin presentar un panorama general del contexto y los antecedentes del proyecto en desarrollo.
 Para ello, se abordan elementos clave de la institución anfitriona, el Instituto Tecnológico de Costa Rica, tales como sus orígenes, localización geográfica, enfoque institucional y estructura organizativa.
 
-El Instituto Tecnológico de Costa Rica (TEC) es una institución autónoma de educación superior universitaria de alcance nacional, establecida mediante la Ley No. 4.777 el 10 de junio de 1971.
+El Instituto Tecnológico de Costa Rica (TEC) es una institución autónoma de educación superior universitaria de alcance nacional, establecida mediante la Ley n.º~4777 el 10 de junio de 1971.
 Su misión consiste en impulsar el desarrollo integral del país mediante la formación de profesionales, la investigación y la extensión en los campos de la tecnología y las ciencias relacionadas, procurando mantener un papel destacado en los ámbitos científico, tecnológico y técnico.
 El TEC tiene su sede principal en Cartago, Costa Rica, y ha contribuido significativamente al desarrollo educativo y tecnológico de la nación \cite{que_es_el_tec}.
 
@@ -59,7 +59,7 @@ El proyecto actual se sitúa en tres de dichas áreas, y cada una de ellas se vi
 
 
 \textbf{Inteligencia artificial y aprendizaje de máquina.} La función encargada de determinar el nivel de confianza para cada sensor no se define mediante un conjunto de normas preestablecidas, sino a través de una política optimizada por medio de aprendizaje por refuerzo.
-Durante la navegación, el agente analiza métricas del estado del sistema, genera un peso para cada fuente de datos y refina su comportamiento basándose en una señal de recompensa vinculada a la precisión de la estimación obtenida \cite{sutton2018rl}.
+El agente se entrena previamente con una señal de recompensa vinculada a la precisión de la estimación obtenida y, durante la navegación, analiza métricas del estado del sistema para decidir cuánto confiar en la rapidez que mide la cámara cuando falta el GPS \cite{sutton2018rl}.
 Este enfoque de resolución, donde el criterio de elección surge de la experiencia empírica en vez de ser impuesto por el diseñador, caracteriza a esta disciplina.
 
 
@@ -69,12 +69,13 @@ Con base en las correspondencias identificadas, se estima el desplazamiento rela
 
 
 \textbf{Aplicaciones de alta complejidad algorítmica.} La estimación de la trayectoria no se limita a una serie de cálculos directos.
-Comprende geometría de múltiples vistas para recuperar el movimiento a partir de correspondencias entre imágenes, la conservación de un grafo de poses que acumula las relaciones entre cuadros clave, y la fusión de mediciones heterogéneas, expresadas en sistemas de referencia y con frecuencias de actualización distintas, en una estimación única y coherente.
+Comprende geometría de múltiples vistas para recuperar el movimiento a partir de correspondencias entre imágenes, un filtro que propaga en cada cuadro la estimación y su incertidumbre, y la fusión de mediciones heterogéneas, expresadas en sistemas de referencia y con frecuencias de actualización distintas, en una estimación única y coherente.
 Por consiguiente, el diseño de la solución requiere razonar sobre el costo computacional de cada componente y sobre la manera en que el error se propaga a lo largo del recorrido.
 
 A estas tres áreas se añade un eje transversal que condiciona todo el diseño: la ejecución en tiempo real.
 El sistema tiene que generar su estimación mientras el vehículo está en marcha, lo que establece un límite de tiempo estricto por cada fotograma y exige que el análisis visual, la integración de los datos GPS y la decisión del modelo de aprendizaje por refuerzo se procesen dentro de ese margen.
 Dicha limitación no representa un campo de estudio autónomo dentro de la clasificación de la Escuela, pero determina las elecciones implementadas en cada uno de los apartados anteriores.
+Para cumplirla se recurre a componentes propios de los sistemas computacionales: hilos concurrentes comunicados por una cola de una posición, un protocolo de red propio sobre TCP y UDP con sincronización de relojes y una ejecución ajustada al hardware limitado de una portátil a bordo.
 
 \subsection{Trabajos similares encontrados}
 \label{sec:trabajos-similares}
@@ -97,7 +98,8 @@ Además, su método de fusión se basa en un modelo de incertidumbre establecido
  
 \textbf{Aporte del presente proyecto.} La Tabla~\ref{tab:trabajos-similares} sintetiza dichas diferencias.
 Los estudios examinados abordan por separado las piezas del problema: la fusión adaptativa mediante aprendizaje por refuerzo se ha investigado con conjuntos de sensores extensos o en entornos simulados, mientras que la fusión con sensores de dispositivo móvil en carretera se ha estudiado con métodos de parámetros fijos y con respaldo inercial.
-Este proyecto se ocupa de la intersección de ambas líneas: una estrategia de fusión adaptativa fundamentada en aprendizaje por refuerzo, que opera únicamente con los sensores de un dispositivo móvil (cámara monocular, GPS y giroscopio), sin integración inercial completa, y que opera en tiempo real durante recorridos viales reales, en lugar de limitarse a datos previamente grabados o simulados.
+Este proyecto se ocupa de la intersección de ambas líneas: una plataforma que opera en tiempo real durante recorridos viales reales, en lugar de limitarse a datos previamente grabados o simulados, únicamente con los sensores de un dispositivo móvil (cámara monocular, GPS y giroscopio) y sin integración inercial completa, y que incorpora una estrategia de fusión adaptativa fundamentada en aprendizaje por refuerzo.
+El efecto de esa estrategia se evaluó con cortes simulados del GPS sobre las grabaciones de los recorridos, porque en ellos no ocurrieron pérdidas reales de la señal.
 
  
 \begin{table}[H]
@@ -110,11 +112,11 @@ Este proyecto se ocupa de la intersección de ambas líneas: una estrategia de f
 \midrule
 Jia \etal{} \cite{jia2021lviofusion} & Cámara estéreo, LiDAR, IMU, GPS & Adaptativa, actor-crítico & Escenas urbanas y conjuntos de datos públicos \\
 \addlinespace
-Wong \etal{} \cite{wong2024drlslam} & LiDAR 2D, cámara RGB-D, encoders & Adaptativa, \textit{Proximal Policy Optimization} & Entornos interiores simulados \\
+Wong \etal{} \cite{wong2024drlslam} & LiDAR 2D, cámara RGB-D, \textit{encoders} & Adaptativa, \textit{Proximal Policy Optimization} & Entornos interiores simulados \\
 \addlinespace
 Chiang \etal{} \cite{chiang2020smartphone} & GNSS, IMU y cámara de teléfono móvil & Filtro de Kalman extendido, parámetros fijos & Vehículo terrestre en zona urbana \\
 \addlinespace
-Presente proyecto & Cámara monocular, GPS y giroscopio de dispositivo móvil & Adaptativa, aprendizaje por refuerzo & Recorridos viales controlados, en tiempo real \\
+Presente proyecto & Cámara monocular, GPS y giroscopio de dispositivo móvil & Adaptativa, aprendizaje por refuerzo & Recorridos viales controlados, en tiempo real; política con cortes simulados \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -147,6 +149,7 @@ Frente a este panorama, se plantea la necesidad de concebir mecanismos de fusió
 Asimismo, se incrementa la exigencia de validar este tipo de soluciones bajo condiciones de operación en tiempo real, de modo que puedan emplearse en escenarios de navegación más próximos a aplicaciones reales.
 
 \subsection{Justificación del problema}
+\label{sec:justificacion}
 
 El posicionamiento exacto constituye un elemento esencial para cualquier sistema que requiera desplazamiento autónomo o asistencia a la conducción.
 Con el auge de las aplicaciones vinculadas a la movilidad inteligente, la robótica móvil y la navegación autónoma, se acentúa la necesidad de disponer de mecanismos capaces de preservar estimaciones de ubicación estables a pesar de las alteraciones del entorno durante la ruta.
@@ -170,21 +173,22 @@ Un sistema de localización resulta útil para apoyar o dirigir el desplazamient
 Esta condición no queda reflejada al evaluar el sistema de manera diferida sobre datos registrados previamente, puesto que, en ese escenario, el tiempo de procesamiento no impone restricciones sobre el comportamiento observado.
 Por consiguiente, evaluar el sistema en condiciones de funcionamiento continuo permite obtener información sobre su desempeño que no es posible determinar únicamente mediante el análisis diferido.
 
-\paragraph{Evidencia de la situación.} Como antecedente de este proyecto se dispone de una plataforma experimental previa que combina un módulo de SLAM visual monocular fundamentado en características ORB con un esquema de fusión de datos GPS, en el que un agente de aprendizaje por refuerzo modifica la ponderación otorgada a cada fuente a partir de indicadores de confianza visual y de confianza del GPS.
+\paragraph{Evidencia de la situación.} Como antecedente de este proyecto se dispone de una plataforma experimental previa, desarrollada por el autor en el curso CE-1114 Proyecto de Aplicación de la Ingeniería en Computadores durante el segundo semestre de 2025, con la asesoría del MSc.~Luis Alberto Chavarría Zamora \cite{slamgpsdesign_repo}, que combina un módulo de SLAM visual monocular fundamentado en características ORB con un esquema de fusión de datos GPS, en el que un agente de aprendizaje por refuerzo modifica la ponderación otorgada a cada fuente a partir de indicadores de confianza visual y de confianza del GPS.
 Dicha plataforma funciona de manera diferida sobre secuencias de un conjunto de datos vehicular público, utilizando mediciones GPS a las que se incorpora ruido de forma controlada para aproximar el comportamiento de un receptor de dispositivo móvil, y presenta sus resultados mediante las métricas \textit{Absolute Trajectory Error} (ATE) y \textit{Relative Pose Error} (RPE) en contraste con el SLAM visual sin fusión.
-Los resultados alcanzados evidencian que el enfoque disminuye el error de trayectoria respecto a la estimación puramente visual, lo que ratifica el potencial de la estrategia de fusión adaptativa.
+Según los resultados reportados, el enfoque disminuía el error de trayectoria respecto a la estimación puramente visual, lo que sugería el potencial de la estrategia de fusión adaptativa.
 
-Aun así, este sistema exhibe dos deficiencias fundamentales que configuran el núcleo del problema de investigación.
+Aun así, este sistema exhibe tres deficiencias fundamentales que configuran el núcleo del problema de investigación.
 Por un lado, nunca se ha implementado bajo exigencias de tiempo real, por lo que no hay constancia de que su enfoque de integración mantenga la efectividad ante un margen de cómputo estrictamente limitado por fotograma.
 Por otro lado, su validación previa se ha limitado a conjuntos de datos almacenados y ruido satelital artificial, lo que impide conocer su comportamiento frente a trayectorias y mediciones reales capturadas directamente en carretera mediante un dispositivo móvil.
-Superar ambas deficiencias implica rediseñar la arquitectura para el funcionamiento continuo, aplicar las optimizaciones correspondientes y someter el sistema a una validación experimental en recorridos viales controlados.
+Por último, al analizarla como punto de partida de este trabajo (Sección~\ref{sec:res-escala}), se encontró que tomaba del GPS la longitud y la dirección de cada paso de su trayectoria visual, de modo que no combinaba dos fuentes independientes.
+Superar estas deficiencias implica rediseñar la arquitectura para el funcionamiento continuo, dar a la cámara una escala propia, aplicar las optimizaciones correspondientes y someter el sistema a una validación experimental en recorridos viales controlados.
 
 Por último, abordar esta problemática aporta beneficios que van más allá del escenario específico analizado.
 Como resultado, el proyecto proporciona una plataforma experimental modular basada en sensores de uso común, que estará disponible para la Escuela de Ingeniería en Computadores como punto de partida para futuras investigaciones en localización inteligente, percepción del entorno y fusión sensorial. Asimismo, ofrece documentación sobre los efectos de incorporar aprendizaje por refuerzo al proceso de fusión de información en condiciones de funcionamiento en tiempo real.
 
 \subsection{Enunciado del problema}
 
-La plataforma experimental existente evidencia que una estrategia de fusión adaptativa fundamentada en aprendizaje por refuerzo disminuye el error de localización de un sistema SLAM visual monocular, aunque lo hace trabajando sobre datos previamente grabados, por lo que su desempeño bajo las restricciones de cómputo que implica operar en tiempo real, y con datos capturados directamente en carretera, sigue sin establecerse.
+La plataforma experimental existente planteó una estrategia de fusión adaptativa fundamentada en aprendizaje por refuerzo para un sistema SLAM visual monocular, pero la evaluó sobre datos previamente grabados, con un GPS simulado y sin dos fuentes independientes, por lo que su desempeño bajo las restricciones de cómputo que implica operar en tiempo real, y con datos capturados directamente en carretera, sigue sin establecerse.
 Partiendo de esta circunstancia, el problema que atiende el presente proyecto se plantea del siguiente modo: ¿Cómo diseñar e implementar una plataforma SLAM híbrida en tiempo real basada en visión computacional, datos GPS y aprendizaje por refuerzo, que permita reducir los errores de localización presentes en sistemas SLAM tradicionales durante recorridos controlados en carretera?
 
 
@@ -225,16 +229,17 @@ Este alcance contempla la implementación de los módulos responsables de captur
 El proyecto comprende asimismo el desarrollo y la integración del mecanismo de aprendizaje por refuerzo encargado de la fusión adaptativa, lo cual abarca la definición del estado que percibe el agente, la acción mediante la cual modifica la ponderación de las mediciones en el filtro de fusión, su entrenamiento y la optimización requerida para que dicha decisión se adopte dentro del presupuesto de tiempo disponible por cada cuadro de video.
 
 Por último, el alcance contempla la comprobación experimental del sistema a través de trayectos controlados en vías públicas y el cotejo de su rendimiento frente a un método fundamentado exclusivamente en SLAM visual.
-Dicha evaluación se efectúa sobre indicadores de exactitud en el posicionamiento, desviación acumulada de la trayectoria, firmeza de la estimación, tasa de actualización y consumo de recursos de cómputo.
+Dicha evaluación se efectúa sobre indicadores de exactitud en el posicionamiento, desviación acumulada de la trayectoria, estabilidad de la estimación, tasa de actualización y consumo de recursos de cómputo.
 
-El proyecto no contempla la fabricación de un vehículo autónomo ni la incorporación de la plataforma en uno existente. Asimismo, se excluye el desarrollo de funciones para la planificación de trayectorias y el control del vehículo, dado que el trabajo se centra exclusivamente en la estimación de la posición y la generación de un mapa del entorno.
+El proyecto no contempla la fabricación de un vehículo autónomo ni la incorporación de la plataforma en uno existente. Asimismo, se excluye el desarrollo de funciones para la planificación de trayectorias y el control del vehículo, dado que el trabajo se centra exclusivamente en la estimación de la posición y de la trayectoria.
+La plataforma no construye un mapa del entorno: el mapa que genera y muestra es el de la trayectoria estimada, que es el sentido en que se usa el término SLAM en este trabajo (Sección~\ref{sec:slam}).
 De igual manera, no se incluye la evaluación del sistema en escenarios de operación no controlados ni su implementación como un producto destinado a entornos de producción.
 El resultado esperado consiste en una plataforma experimental, respaldada por evidencia que permita analizar el impacto de la estrategia de fusión propuesta.
 
 \subsection{Entregables}
 
 La Tabla~\ref{tab:entregables} muestra los entregables correspondientes a cada objetivo específico del proyecto.
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Entregables asociados a cada objetivo específico}
 \label{tab:entregables}
@@ -263,10 +268,11 @@ Esta elección permite mantener el costo del sistema dentro del rango de un disp
 En particular, de la unidad de medición inercial (IMU) solo se utiliza el giroscopio, para medir el cambio de rumbo; el acelerómetro se emplea únicamente para estimar la vertical y no para estimar la posición ni la velocidad.
 La ausencia de una integración inercial completa restringe la aptitud del sistema para mantener la estimación a lo largo de intervalos en los que la información visual y la satelital se degradan de manera prolongada: el sistema conserva el rumbo, pero no dispone de una medición independiente de la distancia recorrida, situación que en otros trabajos se resuelve justamente por medio de la integración inercial.
 
-Tampoco se utiliza ROS (\textit{Robot Operating System}) como framework de integración.
+Tampoco se utiliza ROS (\textit{Robot Operating System}) como \textit{framework} de integración.
 Los bloques interactúan a través de un diseño personalizado, lo cual facilita la implementación y la gestión de la sincronización temporal del software, aunque disminuye la viabilidad de aprovechar directamente módulos ya existentes en dicho ecosistema.
 
 Por último, las pruebas del sistema se circunscriben a recorridos controlados, cuyas rutas y condiciones de ejecución se establecen previamente.
 En consecuencia, los resultados reflejan el desempeño de la plataforma en dichos escenarios y no pueden generalizarse a cualquier entorno vial, especialmente a aquellos con una mayor densidad de tráfico o condiciones ambientales considerablemente diferentes.
+Además, al no contar con una trayectoria de referencia de alta precisión, la referencia es el GPS del teléfono, que en los modos que lo usan es también una entrada del filtro, por lo que las cifras miden la consistencia con ese receptor y no la exactitud absoluta.
 
 

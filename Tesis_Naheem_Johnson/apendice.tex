@@ -1,15 +1,17 @@
 %% ---------------------------------------------------------------------------
 %% apendice.tex
 %%
-%% Apéndice A: implicaciones ambientales y de desarrollo sostenible (obligatorio
-%% según los Lineamientos V4.1; estructura del TFG de ejemplo). Apéndice B:
-%% instructivo de instalación y ejecución (estructura del TFG de ejemplo).
-%% Apéndice C: sin contenido.
+%% Apéndice 1: implicaciones ambientales y de desarrollo sostenible (obligatorio
+%% según los Lineamientos V4.1, que fijan su nombre; estructura del TFG de ejemplo).
+%% Apéndice 2: instructivo de instalación y ejecución (estructura del TFG de ejemplo).
+%% Apéndice 3: protocolo de evaluación del aprendizaje por refuerzo (CTX §4.30 y §4.34).
+%% Los apéndices se numeran 1, 2 y 3, como pide el nombre "Apéndice 1" de los lineamientos.
 %%
 %% Convención de escritura: una oración por línea del archivo fuente.
 %% ---------------------------------------------------------------------------
 
-\chapter{APENDICE 1: Implicaciones ambientales y de desarrollo sostenible}
+\renewcommand{\thechapter}{\arabic{chapter}}
+\chapter{Implicaciones ambientales y de desarrollo sostenible}
 \label{appendix:apendiceA}
 
 Este apéndice analiza las implicaciones de la plataforma SLAM híbrida en tiempo real sobre la sociedad y sobre el ejercicio profesional de la ingeniería en computadores.
@@ -25,7 +27,7 @@ El principal riesgo social es que se confíe en la estimación más de lo que co
 Por ello, la plataforma no debe usarse como única fuente de posición para tomar decisiones de conducción.
 
 \textbf{Relación con los ODS:}
-se relaciona con el ODS 4 (educación de calidad), por su uso como herramienta de experimentación e investigación, y con el ODS 11 (ciudades y comunidades sostenibles), por su aporte a la localización en aplicaciones de movilidad.
+se relaciona con el ODS 4 (educación de calidad), en su meta 4.4, sobre las competencias técnicas y profesionales, por su uso como herramienta de experimentación e investigación, y con el ODS 11 (ciudades y comunidades sostenibles), en su meta 11.2, sobre sistemas de transporte seguros y accesibles, por su aporte a la localización en aplicaciones de movilidad.
 
 \textbf{Proyecciones:}
 con más recorridos y una referencia de mayor precisión, la plataforma podría apoyar la investigación en asistencia a la conducción y robótica móvil con sensores de bajo costo.
@@ -39,7 +41,7 @@ Los sensores son los de un teléfono de consumo, en lugar de receptores de posic
 El costo principal es el cómputo: la plataforma requiere una tarjeta gráfica NVIDIA, y la portátil empleada en campo, de menor capacidad, procesa cada cuadro de dos a tres veces más lento que la computadora de escritorio, con una latencia mayor.
 
 \textbf{Relación con los ODS:}
-se relaciona con el ODS 9 (industria, innovación e infraestructura), por el uso de tecnología de bajo costo y de código abierto para la innovación en localización.
+se relaciona con el ODS 9 (industria, innovación e infraestructura), en su meta 9.5, sobre el aumento de la investigación científica y de la capacidad tecnológica, por el uso de tecnología de bajo costo y de código abierto para la innovación en localización.
 
 \textbf{Proyecciones:}
 un uso a mayor escala tendría que valorar el costo de la tarjeta gráfica frente al de sensores especializados.
@@ -53,12 +55,15 @@ El conjunto KITTI \cite{geiger2012kitti}, empleado en los estudios de la segunda
 El modelo Depth Anything~V2 se distribuye bajo la licencia Apache~2.0 en su variante pequeña y bajo una licencia no comercial en las de mayor tamaño \cite{depthanything_repo}; la plataforma usa una variante pequeña ajustada para profundidad métrica en exteriores, cuya licencia debe confirmarse antes de cualquier uso comercial.
 La aplicación móvil deriva de MARS Logger, cuyo proyecto se distribuye bajo la licencia GPL-3.0 \cite{marslogger_repo}, que la aplicación hereda, por lo que cualquier distribución de ella debe conservar esa licencia y poner a disposición su código fuente.
 Las grabaciones propias contienen las posiciones GPS de los recorridos y video de vías públicas en el que pueden aparecer personas y placas de vehículos, y en Costa Rica cualquier dato relativo a una persona física identificada o identificable es un dato personal \cite{ley8968}.
+Todas las grabaciones las realizó el autor en sus propios recorridos.
+Los videos no se publican y se conservan solo en las computadoras del autor; el repositorio público de la plataforma incluye, en la caché de las siete grabaciones, sus posiciones GPS con la hora de cada solución, sin el video, para que las cifras del Capítulo~\ref{ch:resultados} puedan reproducirse.
+El código propio de la plataforma todavía no declara una licencia, por lo que, en principio, su reutilización requiere la autorización del autor; la aplicación, en cambio, conserva la licencia GPL-3.0 de MARS Logger.
 
 \textbf{Relación con los ODS:}
-se relaciona de forma indirecta con el ODS 16 (paz, justicia e instituciones sólidas), por el respeto a la propiedad intelectual y a la privacidad en el manejo de los datos.
+se relaciona de forma indirecta con el ODS 16 (paz, justicia e instituciones sólidas), en su meta 16.10, sobre la protección de las libertades fundamentales de conformidad con las leyes nacionales, por el manejo de los datos personales conforme a la ley costarricense.
 
 \textbf{Proyecciones:}
-una publicación abierta de la plataforma, de sus grabaciones o de sus resultados exigirá anonimizar los rostros y las placas en el video, valorar si las trayectorias revelan datos personales, como lugares de residencia o de trabajo, y respetar la licencia no comercial de KITTI y la licencia GPL-3.0 de la aplicación.
+una publicación abierta de los videos exigirá anonimizar los rostros y las placas, la de nuevas trayectorias, valorar si revelan datos personales, como lugares de residencia o de trabajo, y cualquier distribución de la plataforma, declarar la licencia de su código y respetar la licencia no comercial de KITTI y la GPL-3.0 de la aplicación.
 
 \section{Aspectos ambientales}
 
@@ -69,7 +74,7 @@ El principal impacto negativo es el consumo de energía del cómputo con tarjeta
 Las pruebas en vehículo implican, además, el consumo de combustible de los recorridos.
 
 \textbf{Relación con los ODS:}
-se relaciona con el ODS 12 (producción y consumo responsables), por la reutilización de dispositivos de consumo en lugar de equipo dedicado, y con el ODS 13 (acción por el clima), por el consumo energético del cómputo.
+se relaciona con el ODS 12 (producción y consumo responsables), en su meta 12.5, sobre la reducción de desechos mediante la reutilización, por el uso de dispositivos de consumo en lugar de equipo dedicado, y con el ODS 13 (acción por el clima), por el consumo energético del cómputo.
 
 \textbf{Proyecciones:}
 medir el consumo de energía y la utilización de recursos permitiría valorar el costo ambiental de cada configuración.
@@ -82,9 +87,10 @@ Desde la perspectiva de la seguridad de la información, el protocolo entre el t
 En las pruebas de campo, la conexión por cable mediante anclaje de red por USB limitó ese acceso a la computadora conectada.
 Desde la perspectiva de la seguridad física, las pruebas se realizan en vías públicas, con el teléfono montado en el tablero y una computadora dentro del vehículo, lo que exige que el soporte no obstruya la visibilidad y que el conductor no opere la computadora mientras conduce.
 Además, los errores de la estimación sin GPS, de cientos de metros, impiden usarla para guiar un vehículo.
+Como aspecto favorable, la validación del filtro rechaza los saltos y las ráfagas del GPS (Tabla~\ref{tab:res-gps-degradado}), lo que podría atenuar algunos efectos de una suplantación de la señal satelital (\textit{spoofing}); sin embargo, la plataforma no se evaluó frente a una suplantación real, y un desvío gradual pasaría la validación, como ocurre con el error correlado de tipo multitrayecto.
 
 \textbf{Relación con los ODS:}
-se relaciona con el ODS 9 (industria, innovación e infraestructura), por la confiabilidad de los sistemas de localización, y con el ODS 11 (ciudades y comunidades sostenibles), en su meta de sistemas de transporte seguros.
+se relaciona con el ODS 9 (industria, innovación e infraestructura), por la confiabilidad de los sistemas de localización, y con el ODS 11 (ciudades y comunidades sostenibles), en su meta 11.2, sobre sistemas de transporte seguros.
 
 \textbf{Proyecciones:}
 un despliegue fuera del entorno experimental requerirá autenticar la conexión entre el teléfono y la computadora, cifrar los datos y advertir de forma explícita sobre la incertidumbre de la estimación durante las pérdidas del GPS.
@@ -97,12 +103,12 @@ Sus efectos sobre la salud son indirectos y se relacionan con las pruebas en veh
 A largo plazo, una localización más estable podría contribuir a sistemas de asistencia a la conducción que reduzcan los accidentes, aunque la plataforma actual no tiene ese grado de madurez.
 
 \textbf{Relación con los ODS:}
-se relaciona de forma limitada con el ODS 3 (salud y bienestar), en su meta de reducir las muertes y lesiones causadas por accidentes de tránsito, a la que solo podría aportar una versión madura de la plataforma.
+se relaciona de forma limitada con el ODS 3 (salud y bienestar), en su meta 3.6, de reducir las muertes y lesiones causadas por accidentes de tránsito, a la que solo podría aportar una versión madura de la plataforma.
 
 \textbf{Proyecciones:}
 una versión futura debería acompañarse de un procedimiento de pruebas en vía con funciones definidas para el conductor y el operador, y de una interfaz que no requiera atención durante la conducción.
 
-% Apéndice B: instructivo de instalación y ejecución, con la estructura del TFG de
+% Apéndice 2: instructivo de instalación y ejecución, con la estructura del TFG de
 % ejemplo (requisitos, estructura, instalación, configuración, ejecución, uso y
 % problemas frecuentes). Fuentes: readme.md, setup.sh y requirements.txt del
 % repositorio Slam_GPS_Design (rama SLAM_RealTime, commit 43204ed); CTX §13-§15;
@@ -112,13 +118,13 @@ una versión futura debería acompañarse de un procedimiento de pruebas en vía
 \label{appendix:apendiceB}
 
 Este apéndice describe cómo instalar la plataforma en una computadora con Linux, instalar la aplicación en el teléfono y ejecutar una sesión, en vivo o sobre una grabación.
-Se incluye porque ninguno de los dos programas se distribuye como un paquete instalable: el canal de procesamiento se ejecuta desde su repositorio y la aplicación se compila e instala en el teléfono desde el suyo (subsecciones~\ref{sec:res-app} y~\ref{sec:res-interfaz}).
+Se incluye porque ninguno de los dos programas se distribuye como un paquete instalable: el canal de procesamiento se ejecuta desde su repositorio y la aplicación se compila e instala en el teléfono desde el suyo (Subsecciones~\ref{sec:res-app} y~\ref{sec:res-interfaz}).
 
 Estos son los proyectos en \textbf{GitHub}:
 
 \begin{itemize}
-\item Canal de procesamiento, en la rama \texttt{SLAM\_RealTime}:\newline \url{https://github.com/NJohnsonCR/Slam_GPS_Design}
-\item Aplicación móvil, en la rama \texttt{develop}:\newline \url{https://github.com/NJohnsonCR/Slam_GPS_Design_App}
+\item Canal de procesamiento, en la rama \texttt{SLAM\_RealTime}, cuya versión final es la del commit \texttt{43204ed}:\newline \url{https://github.com/NJohnsonCR/Slam_GPS_Design}
+\item Aplicación móvil, en la rama \texttt{develop}, cuya versión final es la del commit \texttt{5f2047f}:\newline \url{https://github.com/NJohnsonCR/Slam_GPS_Design_App}
 \end{itemize}
 
 \section{Requisitos}
@@ -205,10 +211,25 @@ adb install -r app/build/outputs/apk/fdroid/debug/app-fdroid-debug.apk
 \item En los ajustes de la aplicación, sección \textit{Streaming to the PC}, conservar los puertos 5000 y 5001, que son los que usa la ventana de la plataforma, y la calidad JPEG de 80.
 \end{enumerate}
 
+La aplicación tiene tres pantallas principales (Fig.~\ref{fig:res-app}).
+La de video muestra la vista de la cámara, el botón de grabación, la resolución y la frecuencia de captura, y un recuadro de estado con la dirección IP del teléfono, la señal del GPS, con un aviso si pasan más de 3~s sin una posición, y el estado de las conexiones de sensores y de video con la computadora.
+La de la IMU muestra en vivo las lecturas del acelerómetro, del giroscopio, del magnetómetro y de la posición, y la de ajustes permite configurar la cámara, la frecuencia de muestreo de la IMU, los puertos de la transmisión y la calidad de compresión JPEG, de 80 por defecto.
+
+% Capturas del estudiante (2/11/2026), sin las barras del sistema; en (b) se ocultaron
+% la latitud y la longitud.
+\begin{figure}[H]
+\centering
+\subfloat[Pantalla de video]{\includegraphics[width=0.31\textwidth]{fig/app_video.jpg}}\hfill
+\subfloat[Lecturas de la IMU]{\includegraphics[width=0.31\textwidth]{fig/app_imu.jpg}}\hfill
+\subfloat[Ajustes]{\includegraphics[width=0.31\textwidth]{fig/app_ajustes.jpg}}
+\caption[Pantallas de la aplicación móvil]{Pantallas de la aplicación móvil en el Samsung Galaxy S23: (a) pantalla de video, capturada con la cámara cubierta y sin conexión con la computadora; (b) lecturas de la IMU, con las coordenadas ocultas; y (c) ajustes de la cámara, de la IMU y de la transmisión a la computadora. Fuente: elaboración propia.}
+\label{fig:res-app}
+\end{figure}
+
 \section{Conexión del teléfono}
 
 El teléfono actúa como servidor y la computadora se conecta a él, por lo que ambos deben estar en la misma red.
-Se recomienda el anclaje de red por USB, con el que se realizó la prueba de campo, porque por WiFi el teléfono deja de enviar parte de los cuadros y la latencia aumenta (subsección~\ref{sec:res-tiempo-real}).
+Se recomienda el anclaje de red por USB, con el que se realizó la prueba de campo, porque por WiFi el teléfono deja de enviar parte de los cuadros y la latencia aumenta (Subsección~\ref{sec:res-tiempo-real}).
 Los pasos son:
 
 \begin{enumerate}
@@ -240,7 +261,15 @@ python interfaz.py
 \end{verbatim}
 \end{small}
 
-\item Elegir \textit{Real-time SLAM GPS} para abrir la ventana de la plataforma (Fig.~\ref{fig:res-interfaz}).
+\item Elegir \textit{Real-time SLAM GPS} (Fig.~\ref{fig:res-lanzador}) para abrir la ventana de la plataforma (Fig.~\ref{fig:res-interfaz}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{fig/lanzador.png}
+\caption[Lanzador de la plataforma]{Lanzador de la plataforma, con los módulos de la plataforma previa y la opción \textit{Real-time SLAM GPS}. Fuente: elaboración propia.}
+\label{fig:res-lanzador}
+\end{figure}
+
 La ventana también se puede abrir directamente:
 \begin{small}
 \begin{verbatim}
@@ -288,8 +317,8 @@ adb pull /sdcard/Android/data/edu.osu.pcv.marslogger/files/data/\
 \end{small}
 \end{enumerate}
 
-La pestaña \textit{Development} agrega el corte simulado del GPS (\textit{Cut the GPS}) y dibuja en el mapa las soluciones ocultas y el filtro convencional junto a la política (subsección~\ref{sec:res-interfaz}).
-La estimación debe interpretarse con cautela: sin GPS el error crece con el tiempo, y en los cortes de 30~s la mediana del error al volver el GPS llega a 101~m (subsección~\ref{sec:res-precision}), por lo que la plataforma no debe usarse como única fuente de posición para conducir.
+La pestaña \textit{Development} agrega el corte simulado del GPS (\textit{Cut the GPS}) y dibuja en el mapa las soluciones ocultas y el filtro convencional junto a la política (Subsección~\ref{sec:res-interfaz}).
+La estimación debe interpretarse con cautela: sin GPS el error crece con el tiempo, y en los cortes de 30~s la mediana del error al volver el GPS llega a 101~m (Subsección~\ref{sec:res-precision}), por lo que la plataforma no debe usarse como única fuente de posición para conducir.
 
 \section{Problemas frecuentes}
 
@@ -317,11 +346,80 @@ Falta el paquete \texttt{python3-tk}, que se instala con \texttt{sudo apt instal
 Ejecutar \texttt{./setup.sh} con internet, que lo descarga en \verb|~/.cache/huggingface|.
 
 \item \textbf{La fusión no arranca.}
-El vehículo no ha recorrido 20~m a más de 3~m/s; a muy baja velocidad, el filtro no arranca (subsección~\ref{sec:res-campo}).
+El vehículo no ha recorrido 20~m a más de 3~m/s; a muy baja velocidad, el filtro no arranca (Subsección~\ref{sec:res-campo}).
 \end{itemize}
 
-\chapter{APENDICE C}
+\chapter{Protocolo de evaluación del aprendizaje por refuerzo}
 \label{appendix:apendiceC}
+% CTX §4.30 (15/10/2026) y §4.34 (16/10/2026), en LMS/LMS_RL_ORB_GPS/docs/CONTEXTO.md
+% de la rama SLAM_RealTime. El commit que los contiene (68246d0 y 83ff88d) es el mismo
+% que trae los resultados, así que aquí no se afirma que git demuestre el orden.
+
+Este apéndice presenta el protocolo con que se entrenó y evaluó la política de aprendizaje por refuerzo, tal como se fijó por escrito en el documento de contexto del repositorio de la plataforma antes de ejecutar cada iteración: el 15 de octubre de 2026 la primera y el 16 de octubre la segunda.
+El mecanismo se describe en la Sección~\ref{sec:res-rl} y los resultados, en las Secciones~\ref{sec:res-aporte-rl} y~\ref{sec:res-corte-rl}; aquí solo se recogen las reglas fijadas de antemano.
+
+\section{Primera iteración}
+
+La Tabla~\ref{tab:ap-protocolo-1} resume el protocolo de la primera iteración.
+
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{11.4cm}@{}}
+\caption{Protocolo de la primera iteración, fijado el 15 de octubre de 2026}
+\label{tab:ap-protocolo-1}\\
+\toprule
+\textbf{Elemento} & \textbf{Lo que se fijó} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Elemento} & \textbf{Lo que se fijó} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sesiones & Las seis grabadas con la aplicación: las cuatro de la prueba de campo y las dos del 30 de septiembre. Para cada una se entrenan políticas con las otras cinco y se prueban en ella. La grabación de validación solo se prueba, con políticas entrenadas en las seis. \\
+\addlinespace
+Estado y acciones & El estado de la Ecuación~\eqref{eq:estado-rl}, con los niveles de la Tabla~\ref{tab:res-rl-estado} (243 estados), y las acciones $\lambda \in \{1, 4, \infty\}$; la política decide solo después de 1,5~s sin una solución GPS. Los niveles de la dispersión y de la innovación normalizada se recalculan una sola vez antes de entrenar, como terciles de las 27\,703 decisiones de la grilla de las seis sesiones con $\lambda = 1$, sin usar el error; como incluyen la sesión de prueba, constituyen una fuga de información leve, que se declara. Los demás niveles no cambian. \\
+\addlinespace
+Recompensa & La de la Ecuación~\eqref{eq:rl-covarianzas}, medida contra el filtro convencional en el mismo corte, con $c_{\lambda} = 0{,}1$~m por cambio de acción. \\
+\addlinespace
+Aprendizaje & Tabla $Q$ inicializada en cero, con empate a favor de $\lambda = 1$; $\gamma = 1$; $\alpha = \max\!\left(1/N(s,a),\, 0{,}02\right)$; $\varepsilon$ lineal de 0,5 a 0,05; 20\,000 episodios por política. En cada episodio se sortean una sesión de entrenamiento, con probabilidad proporcional a su duración, un segundo de inicio y una duración entera del corte entre 10 y 60~s, y las actualizaciones se aplican al terminar el episodio, del final al inicio. \\
+\addlinespace
+Semillas & Tres por prueba (0, 1 y 2); se reportan la media de sus percentiles 90 y su rango. \\
+\addlinespace
+Regla de rapidez & $\lambda = \infty$ si la rapidez del filtro supera un umbral y $\lambda = 1$ si no, en los mismos instantes en que decide la política. Como al empezar un corte no se sabe cuánto durará, se usa un solo umbral para todas las duraciones, elegido entre 0, 2, \ldots, 20~m/s y \emph{nunca} como el de menor media del percentil 90 de los cortes de 20 y 30~s en las cinco sesiones de entrenamiento de cada prueba; ante un empate, el más alto. \\
+\addlinespace
+Oráculo & La mejor de las acciones constantes en cada corte. \\
+\addlinespace
+Medición & Error al volver el GPS en la grilla de la sesión de prueba, con un corte cada 10~s de 10, 20, 30 y 60~s, con las seis sesiones de prueba juntas. \\
+\addlinespace
+Criterio de éxito & La política captura al menos el 25~\% del margen entre el filtro convencional y el oráculo en el percentil 90 de los cortes de 20~s y de 30~s, con las seis sesiones de prueba juntas, y, con el GPS presente durante toda la sesión, el percentil 95 del error de predicción frente a cada solución no cambia más de 0,2~m respecto del filtro convencional en ninguna sesión. \\
+\addlinespace
+Otros resultados que se reportan & La regla medida de la misma forma, cada sesión, los cortes de 10 y 60~s, la mediana, la grabación de validación, las acciones elegidas y la curva de aprendizaje. \\
+\addlinespace
+Política que se conserva & La entrenada con las seis sesiones y la primera semilla, guardada junto con sus niveles y sus acciones. \\
+\addlinespace
+Prueba previa & Una prueba de funcionamiento con las grabaciones de las 14:05 y las 14:18 y una sola semilla, para comprobar que el código aprende y medir su duración. Sus números no se reportan y solo podían motivar la corrección de errores de programación. \\
+\end{longtable}
+\normalsize
+
+\section{Segunda iteración}
+
+La segunda iteración se definió después de observar los resultados de la primera en las sesiones de prueba (Sección~\ref{sec:res-aporte-rl}), y se declara así al reportarla.
+Su protocolo, fijado el 16 de octubre de 2026 antes de ejecutarla, conserva todo lo de la Tabla~\ref{tab:ap-protocolo-1}, incluidos los niveles del estado, salvo lo siguiente:
+
+\begin{itemize}
+\item \textbf{Acciones:} $\lambda \in \{1, 16, 256, \infty\}$, con pesos finitos altos para que la cámara siga mostrando las aceleraciones con su escala amortiguada.
+\item \textbf{Líneas base:} se agrega un peso fijo de la cámara durante los cortes, es decir, un $\lambda$ constante desde los 1,5~s sin una solución, elegido entre 1, 4, 16, 64, 256 e $\infty$ con el mismo criterio que la regla de rapidez; ante un empate, el menor.
+\item \textbf{Oráculo:} la mejor de las cuatro acciones constantes en cada corte.
+\item \textbf{Criterio de éxito,} sobre la media de las tres semillas y con las seis sesiones de prueba juntas: el percentil 90 de la política es menor que el del peso fijo en los cortes de 20 y de 30~s; su mediana es a lo sumo 1~m peor que la del filtro convencional en esos mismos cortes; y, con el GPS presente, el percentil 95 del error de predicción no cambia más de 0,2~m. Se reporta además la captura del margen frente al filtro convencional, como en la primera iteración.
+\item \textbf{Si no se cumple:} se reporta la primera iteración, con el hallazgo que motivó la segunda, y se discute con el profesor asesor.
+\end{itemize}
+
+\section{Correspondencia con lo reportado}
+
+La Tabla~\ref{tab:res-rl} y la Fig.~\ref{fig:res-rl-sesiones} reportan los cortes de 10 a 60~s, la mediana, cada sesión y la grabación de validación, y la Sección~\ref{sec:res-aporte-rl} reporta la regla, las acciones elegidas y el resultado por semilla.
+La curva de aprendizaje se registró en cada entrenamiento, pero no se incluye en este informe.
+Conforme al protocolo, la política que integra el canal de procesamiento es la de la segunda iteración, entrenada con las seis sesiones y la primera semilla.
 
 %%% Local Variables:
 %%% mode: latex

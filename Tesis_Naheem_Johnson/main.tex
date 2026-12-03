@@ -6,6 +6,8 @@
 \newcommand{\TODOJ}[1]{\hl{(TODO: #1)}}
 %\renewcommand{\TODOJ}[1]{}  % Disable TODO comments
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}                % acentos como un solo carácter en la capa de texto del PDF
+\usepackage{lmodern}
 \usepackage{ifthen}                     % provide if-then-else operators
 
 % --------------------------------------------------------------------------
@@ -142,6 +144,8 @@
   %----------------------------------------------------------------------------
   \appendix
   %----------------------------------------------------------------------------
+  % En el índice, cada apéndice aparece como "Apéndice n: título".
+  \addtocontents{toc}{\protect\apendicesentoc}
 
   \include{apendice}
 

@@ -24,57 +24,62 @@
 El proyecto tuvo como propósito desarrollar una plataforma SLAM híbrida capaz de operar en tiempo real, combinando la visión computacional y los datos GPS de un teléfono con un mecanismo de aprendizaje por refuerzo, para incrementar la precisión y la estabilidad de la localización en recorridos viales.
 Este propósito se alcanzó.
 La plataforma estima la posición de un vehículo en tiempo real con la cámara, el GPS y, con la aprobación del profesor asesor, el giroscopio del teléfono, y procesó recorridos completos en vivo durante la prueba de campo.
-Frente a la cámara sola, reduce el error de cientos o miles de metros a unos pocos metros (subsección~\ref{sec:res-precision}).
+Frente a la cámara sola, reduce el error de cientos o miles de metros a unos pocos metros (Subsección~\ref{sec:res-precision}).
 La mayor parte de esa mejora se debe a la fusión del GPS y del giroscopio, mientras que el aprendizaje por refuerzo aporta una mejora moderada, concentrada en los peores casos de las pérdidas del GPS.
-Los cuatro objetivos específicos se cumplieron.
+Los cuatro objetivos específicos se cumplieron, con dos matices: en la portátil de campo, el percentil 95 de la latencia, de 167 a 219~ms, superó los 150~ms de RT-1, aunque la plataforma funcionó correctamente, y la política, evaluada con cortes simulados, todavía no ha actuado en una pérdida real del GPS.
 
 % OE1: validado por el asesor (2/11/2026), con los mismos valores de RT-1 y RT-2;
 % metas RP-1 a RP-4 también validadas (14/11/2026).
 \textbf{El objetivo 1} consistía en sintetizar un listado de requerimientos funcionales, computacionales y temporales para la operación en tiempo real, validado mediante criterio de experto.
-Se elaboró ese listado, con una forma de verificación para cada requerimiento, a partir de la literatura y de mediciones sobre el teléfono, ya que varias de sus características reales difieren de las nominales (subsección~\ref{sec:res-requerimientos}).
-También se definieron las métricas de evaluación (secciones~\ref{sec:tiempo-real} y~\ref{sec:metricas}) y cuatro metas de precisión, que después se usaron en la validación experimental.
+Se elaboró ese listado, con una forma de verificación para cada requerimiento, a partir de la literatura y de mediciones sobre el teléfono, ya que varias de sus características reales difieren de las nominales (Subsección~\ref{sec:res-requerimientos}).
+También se definieron las métricas de evaluación (Secciones~\ref{sec:tiempo-real} y~\ref{sec:metricas}) y cuatro metas de precisión, que después se usaron en la validación experimental.
 Es decir, el objetivo se completó y se validó por parte del asesor.
 
 \textbf{El objetivo 2} consistía en diseñar una plataforma SLAM híbrida que combinara el procesamiento visual y los datos GPS para la localización en tiempo real.
-Se construyeron dos programas unidos por un protocolo de red: la aplicación del teléfono, que transmite el video, el GPS y las mediciones inerciales, y el canal de procesamiento de la computadora, con una ventana que muestra el video, el estado y el mapa (subsecciones~\ref{sec:res-arquitectura}, \ref{sec:res-app} y~\ref{sec:res-interfaz}).
-Sobre esa base se resolvieron la escala de la cámara, dos errores heredados de la odometría visual y la fusión con el giroscopio y el GPS (subsecciones~\ref{sec:res-escala} a~\ref{sec:res-fusion}).
-La plataforma procesa los 30 cuadros por segundo en la computadora de escritorio, con un percentil 95 de latencia de 107~ms, dentro de los requerimientos temporales, y en la prueba de campo procesó en vivo cuatro sesiones en la portátil, con una latencia mayor que no afectó la precisión (subsecciones~\ref{sec:res-tiempo-real} a~\ref{sec:res-trayectorias}).
+Se construyeron dos programas unidos por un protocolo de red: la aplicación del teléfono, que transmite el video, el GPS y las mediciones inerciales, y el canal de procesamiento de la computadora, con una ventana que muestra el video, el estado y el mapa de la trayectoria (Subsecciones~\ref{sec:res-arquitectura}, \ref{sec:res-app} y~\ref{sec:res-interfaz}).
+Sobre esa base se resolvieron la escala de la cámara, dos errores heredados de la odometría visual y la fusión con el giroscopio y el GPS (Subsecciones~\ref{sec:res-escala} a~\ref{sec:res-fusion}).
+En ese proceso se encontró que la plataforma previa no combinaba dos fuentes independientes y que, con los sensores de un teléfono, la cámara rinde más como fuente de rapidez que de orientación: su rumbo deriva de $19^{\circ}$ a $55^{\circ}$ por minuto, frente a $1{,}2^{\circ}$ a $1{,}7^{\circ}$ del giroscopio.
+La plataforma procesa los 30 cuadros por segundo en la computadora de escritorio, con un percentil 95 de latencia de 107~ms, dentro de los requerimientos temporales, y en la prueba de campo procesó en vivo cuatro sesiones en la portátil, con una latencia por encima de la referencia de RT-1 que no afectó la precisión (Subsecciones~\ref{sec:res-tiempo-real} a~\ref{sec:res-trayectorias}).
 Por lo tanto, el objetivo se cumplió.
 
 \textbf{El objetivo 3} consistía en desarrollar un mecanismo de aprendizaje por refuerzo que optimizara de forma adaptativa la fusión sensorial.
-Antes de construirlo se midió dónde había margen de mejora, y se encontró que estaba en la confianza en la rapidez de la cámara durante las pérdidas del GPS (subsección~\ref{sec:res-rl}).
+Antes de construirlo se midió dónde había margen de mejora, y se encontró que estaba en la confianza en la rapidez de la cámara durante las pérdidas del GPS (Subsección~\ref{sec:res-rl}).
 Se desarrolló una política con Q-learning tabular que decide esa confianza, se evaluó dejando fuera cada sesión con criterios fijados de antemano y se integró en el canal de procesamiento y en la ventana, con un costo de décimas de milisegundo por cuadro.
-Las dos iteraciones cumplieron su criterio: la segunda redujo los peores errores frente al filtro convencional y, por poco, frente a un peso fijo bien elegido, aunque su aporte es moderado y no se traslada a otro dominio (subsecciones~\ref{sec:res-aporte-rl} y~\ref{sec:res-corte-rl}).
-Es decir, el objetivo se cumplió, y la política funciona integrada en el canal de procesamiento y en la ventana.
+Las dos iteraciones cumplieron su criterio, aunque el aporte de la política es moderado y no se traslada a otro dominio (Subsecciones~\ref{sec:res-aporte-rl} y~\ref{sec:res-corte-rl}).
+Frente al filtro convencional, la segunda iteración redujo el percentil 90 del error en los cortes de 30~s de 169,6 a 128,4~m; un peso fijo bien elegido logra casi lo mismo en la cola, con 133,7~m, pero empeora la mediana en 6 a 7~m, mientras que la política la conserva, con una ventaja que se mantuvo en el 95 al 98~\% de los remuestreos por sesión.
+El análisis mostró además que, durante los cortes, el filtro convencional supone un error del 20~\% en la rapidez de la cámara, y el real fue del 29~\%.
+Es decir, el objetivo se cumplió: la política funciona integrada en el canal de procesamiento y en la ventana, aunque su efecto se midió con cortes simulados y todavía no ha actuado en una pérdida real del GPS.
 
 \textbf{El objetivo 4} consistía en valorar experimentalmente el desempeño del sistema por medio de métricas de precisión, estabilidad y rendimiento computacional.
-Se compararon cuatro modos de la plataforma sobre siete grabaciones en vehículo, con el GPS del teléfono como referencia (subsección~\ref{sec:res-precision}).
-Frente a la cámara sola, que es la línea base de SLAM exclusivamente visual, la configuración completa redujo el ATE de 2087 a 2,2~m y prácticamente eliminó los saltos de la estimación; además, la fusión rechazó los saltos y las ráfagas de un GPS degradado.
+Se compararon cuatro modos de la plataforma sobre siete grabaciones en vehículo, con el GPS del teléfono como referencia (Subsección~\ref{sec:res-precision}).
+Frente a la cámara sola, que es la línea base de SLAM exclusivamente visual, la configuración completa redujo el ATE de 2087 a 2,2~m y prácticamente eliminó los saltos de la estimación.
+La evidencia más directa del aporte de la fusión está en los cortes de 30~s, en los que la configuración completa superó al GPS extrapolado en el 65 al 89~\% de los casos, y en el GPS degradado, cuyos saltos y ráfagas rechazó, con un percentil 95 de 4 a 6~m frente a 65 a 77~m del GPS solo.
+Con soluciones GPS escasas, en cambio, el resultado depende de la escala de la cámara, y en la sesión más rápida la fusión quedó peor que el GPS extrapolado.
 Esa configuración cumplió también las cuatro metas de precisión en las siete grabaciones.
-En rendimiento, se midieron la latencia, la frecuencia efectiva, el tiempo de cada etapa y, en la computadora de escritorio, la utilización de recursos computacionales, que en la portátil se estimó (subsección~\ref{sec:res-tiempo-real}).
+En rendimiento, se midieron la latencia, la frecuencia efectiva, el tiempo de cada etapa y, en la computadora de escritorio, la utilización de recursos computacionales, que en la portátil se estimó (Subsección~\ref{sec:res-tiempo-real}).
 Por lo tanto, el objetivo se cumplió.
 
-Las limitaciones de la subsección~\ref{sec:res-limitaciones} no impiden extraer estas conclusiones, pero sí restringen su alcance.
-La referencia de las grabaciones propias es el GPS del teléfono, por lo que las cifras miden la consistencia con un receptor de varios metros de error y no la exactitud absoluta de la plataforma; además, la escala de la cámara limita la estimación durante las pérdidas largas del GPS.
-Las líneas de trabajo que se derivan de estas limitaciones se presentan en la sección~\ref{sec:recomendaciones}.
+Las limitaciones de la Subsección~\ref{sec:res-limitaciones} no impiden extraer estas conclusiones, pero sí restringen su alcance.
+La referencia de las grabaciones propias es el GPS del teléfono, por lo que las cifras miden la consistencia con un receptor de varios metros de error y no la exactitud absoluta de la plataforma; además, la escala de la cámara limita la estimación durante las pérdidas largas del GPS, y la plataforma no construye un mapa del entorno, por lo que el GPS es su única referencia global.
+Las líneas de trabajo que se derivan de estas limitaciones se presentan en la Sección~\ref{sec:recomendaciones}.
 
 \section{Recomendaciones}
 \label{sec:recomendaciones}
 
-A partir de los resultados obtenidos, se plantean las siguientes recomendaciones para dar continuidad al trabajo realizado.
+Primero, se recomienda medir la utilización de recursos computacionales en la portátil empleada en campo, en la que solo se estimó, y optimizar en ella la odometría visual, su cuello de botella, para cumplir RT-1, por ejemplo con una menor resolución, seguimiento por flujo óptico o la detección ORB en la tarjeta gráfica; predecir el estado hasta el instante en que se muestra compensaría además el retraso de la posición mostrada.
 
-Primero, se recomienda medir la utilización de recursos computacionales en la portátil empleada en campo, en la que solo se estimó a partir de lo medido en la computadora de escritorio, para completar la valoración del rendimiento computacional.
-
-Segundo, se recomienda contar con una trayectoria de referencia de mayor precisión para las grabaciones propias, por ejemplo con un receptor de posicionamiento de alta precisión instalado en el vehículo, ya que el GPS del teléfono no permite medir la exactitud absoluta de la plataforma.
+Segundo, se recomienda contar con una trayectoria de referencia de mayor precisión, por ejemplo con un receptor de posicionamiento de alta precisión en el vehículo o con las secuencias de KITTI y su GPS degradado, para medir la exactitud absoluta que el GPS del teléfono no permite medir y comparar la plataforma con sistemas establecidos como ORB-SLAM3 \cite{campos2021orbslam3} y VINS-Mono \cite{qin2018vinsmono}.
 
 Tercero, se recomienda estudiar la estimación de la escala de la cámara a rapideces altas y en escenas lejanas, ya que es la fuente de error dominante en los cortes de más de 20~s y la que define el margen que una política podría aprovechar.
 
 % CTX §4.37 (sugerencia del asesor, 23/10/2026): dos sesiones (14:05 y 14:18), nada reentrenado.
 Cuarto, se recomienda retomar como trabajo futuro el uso del acelerómetro para validar los cambios de rapidez que indica la cámara durante una pérdida del GPS.
-Una medición preliminar, con solo dos sesiones y sin reentrenar la política, mostró que desconfiar de la cámara cuando el acelerómetro no ve el cambio no reduce el error, porque descartarla equivale a suponer una rapidez constante.
-Usarlo al revés, para no descartar la cámara cuando el vehículo realmente acelera o frena, mejora poco, con un techo de 5 a 6~\% del percentil 90.
+Una medición preliminar, con solo dos sesiones y sin reentrenar la política, mostró que desconfiar de la cámara cuando el acelerómetro no ve el cambio no reduce el error, porque descartarla equivale a suponer una rapidez constante, y que usarlo al revés mejora poco, con un techo de 5 a 6~\% del percentil 90.
 
-Quinto, se recomienda corregir el comportamiento del modo exclusivamente visual en los altos, para eliminar los saltos de la línea base, y ampliar los datos de entrenamiento de la política con más sesiones, rutas y condiciones, ya que la política entrenada no se traslada a un dominio distinto.
+Quinto, se recomienda probar la política en pérdidas reales del GPS, por ejemplo en un túnel, compararla con el filtrado adaptativo por innovación (Sección~\ref{sec:filtrado-adaptativo}) y con una variante que solo considere la recompensa inmediata ($\gamma = 0$), y ampliar sus datos de entrenamiento con más sesiones, rutas y condiciones, ya que la política entrenada no se traslada a un dominio distinto.
+
+Sexto, se recomienda corregir el modo exclusivamente visual en los altos, para eliminar los saltos de la línea base, e incorporar un mapa del entorno con cuadros clave, que permita reconocer lugares ya visitados, relocalizarse y estimar la rotación entre cuadros clave.
+Por último, se recomienda autenticar y cifrar el protocolo de red (Apéndice~\ref{appendix:apendiceA}).
 
 %%% Local Variables:
 %%% mode: latex

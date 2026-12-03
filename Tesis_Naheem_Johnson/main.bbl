@@ -22,6 +22,12 @@ Cesar Cadena, Luca Carlone, Henry Carrillo, Yasir Latif, Davide Scaramuzza, Jos{
 \newblock {\em {IEEE} {T}ransactions on Robotics}, 32(6):1309--1332, 2016.
 \newblock \url{https://doi.org/10.1109/TRO.2016.2624754}.
 
+\bibitem{campos2021orbslam3}
+Carlos Campos, Richard Elvira, Juan~J. G{\'o}mez~Rodr{\'i}guez, Jos{\'e} M.~M. Montiel, and Juan~D. Tard{\'o}s.
+\newblock {ORB-SLAM3}: An accurate open-source library for visual, visual-inertial and multi-map {SLAM}.
+\newblock {\em IEEE Transactions on Robotics}, 2021.
+\newblock \url{https://doi.org/10.1109/TRO.2021.3075644}.
+
 \bibitem{chiang2020smartphone}
 Kai-Wei Chiang, Dinh~Thuan Le, Thanh~Trung Duong, and Rui Sun.
 \newblock The performance analysis of {INS/GNSS/V-SLAM} integration scheme using smartphone sensors for land vehicle navigation applications in {GNSS}-challenging environments.
@@ -68,6 +74,7 @@ Richard Hartley and Andrew Zisserman.
 Jianzhu Huai, Yujia Zhang, and Alper Yilmaz.
 \newblock The mobile {AR} sensor logger for {Android} and {iOS} devices.
 \newblock In {\em 2019 {IEEE} {SENSORS}}, October 2019.
+\newblock Art. 8956816. \url{https://doi.org/10.1109/SENSORS43011.2019.8956816}.
 
 \bibitem{tec_lineamientos_tfg}
 {Instituto Tecnológico de Costa Rica, Escuela de Ingeniería en Computadores}.
@@ -79,6 +86,11 @@ Yupeng Jia, Haiyong Luo, Fang Zhao, Guanlin Jiang, Yuhang Li, Jiaquan Yan, and Z
 \newblock {Lvio-Fusion}: A self-adaptive multi-sensor fusion {SLAM} framework using actor-critic method.
 \newblock In {\em 2021 {IEEE/RSJ} International Conference on Intelligent Robots and Systems ({IROS})}, 2021.
 \newblock \url{https://doi.org/10.1109/IROS51168.2021.9635905}.
+
+\bibitem{slamgpsdesign_repo}
+Naheem Johnson~Solís.
+\newblock {SLAM} visual con {GPS} y {Reinforcement Learning}, 2025.
+\newblock \foreignlanguage{spanish}{Repositorio de código del proyecto del curso CE-1114, rama \texttt{main}. [En línea]. Disponible en:} \url{https://github.com/NJohnsonCR/Slam_GPS_Design}.
 
 \bibitem{kalman1960filtering}
 Rudolph~E. Kalman.
@@ -113,6 +125,12 @@ Ra{\'u}l Mur-Artal, J.~M.~M. Montiel, and Juan~D. Tard{\'o}s.
 {PCV Lab, The Ohio State University}.
 \newblock Mobile {AR} sensor ({MARS}) logger, 2022.
 \newblock \foreignlanguage{spanish}{Repositorio de código, licencia GPL-3.0. [En línea]. Disponible en:} \url{https://github.com/OSUPCVLab/mobile-ar-sensor-logger}.
+
+\bibitem{qin2018vinsmono}
+Tong Qin, Peiliang Li, and Shaojie Shen.
+\newblock {VINS-Mono}: A robust and versatile monocular visual-inertial state estimator.
+\newblock {\em IEEE Transactions on Robotics}, 2018.
+\newblock \url{https://ieeexplore.ieee.org/document/8421746}.
 
 \bibitem{rosten2006fast}
 Edward Rosten and Tom Drummond.

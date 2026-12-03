@@ -1,24 +1,26 @@
 \babel@toc {english}{}\relax 
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {1}{\ignorespaces Comparación de los trabajos similares con el presente proyecto}}{5}{table.1}%
-\contentsline {table}{\numberline {2}{\ignorespaces Entregables asociados a cada objetivo específico}}{11}{table.2}%
+\contentsline {table}{\numberline {1}{\ignorespaces Comparación de los trabajos similares con el presente proyecto}}{6}{table.1}%
+\contentsline {table}{\numberline {2}{\ignorespaces Entregables asociados a cada objetivo específico}}{12}{table.2}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {3}{\ignorespaces Características complementarias de las fuentes de información}}{27}{table.3}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4}{\ignorespaces Herramientas y recursos del proyecto}}{47}{table.4}%
+\contentsline {table}{\numberline {4}{\ignorespaces Herramientas y recursos del proyecto}}{48}{table.4}%
 \contentsline {table}{\numberline {5}{\ignorespaces Desglose del marco metodológico por objetivo específico}}{49}{table.5}%
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {6}{\ignorespaces Requerimientos de la plataforma}}{52}{table.6}%
-\contentsline {table}{\numberline {7}{\ignorespaces Mediciones y niveles de ruido del filtro}}{60}{table.7}%
-\contentsline {table}{\numberline {8}{\ignorespaces Error al volver el GPS según la variante del filtro}}{61}{table.8}%
-\contentsline {table}{\numberline {9}{\ignorespaces Señales del estado de la política y sus niveles}}{63}{table.9}%
-\contentsline {table}{\numberline {10}{\ignorespaces Grabaciones empleadas}}{65}{table.10}%
-\contentsline {table}{\numberline {11}{\ignorespaces Comportamiento temporal en vivo, con el teléfono conectado por cable}}{65}{table.11}%
-\contentsline {table}{\numberline {12}{\ignorespaces Desempeño en vivo durante la prueba de campo}}{67}{table.12}%
-\contentsline {table}{\numberline {13}{\ignorespaces Comparación de los cuatro modos}}{69}{table.13}%
-\contentsline {table}{\numberline {14}{\ignorespaces Percentil 95 del error con el GPS degradado}}{71}{table.14}%
-\contentsline {table}{\numberline {15}{\ignorespaces Error al volver el GPS con las dos iteraciones de la política}}{72}{table.15}%
+\contentsline {table}{\numberline {7}{\ignorespaces Estado y registros de la plataforma durante una sesión}}{54}{table.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Mediciones y niveles de ruido del filtro}}{60}{table.8}%
+\contentsline {table}{\numberline {9}{\ignorespaces Error al volver el GPS según la variante del filtro}}{61}{table.9}%
+\contentsline {table}{\numberline {10}{\ignorespaces Señales del estado de la política y sus niveles}}{63}{table.10}%
+\contentsline {table}{\numberline {11}{\ignorespaces Grabaciones empleadas}}{65}{table.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Comportamiento temporal en vivo, con el teléfono conectado por cable}}{66}{table.12}%
+\contentsline {table}{\numberline {13}{\ignorespaces Desempeño en vivo durante la prueba de campo}}{67}{table.13}%
+\contentsline {table}{\numberline {14}{\ignorespaces Comparación de los cuatro modos en las siete grabaciones}}{69}{table.14}%
+\contentsline {table}{\numberline {15}{\ignorespaces Percentil 95 del error con el GPS degradado}}{71}{table.15}%
+\contentsline {table}{\numberline {16}{\ignorespaces Error al volver el GPS con las dos iteraciones de la política}}{72}{table.16}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {17}{\ignorespaces Protocolo de la primera iteración, fijado el 15 de octubre de 2026}}{95}{table.17}%
